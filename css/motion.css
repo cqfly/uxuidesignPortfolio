@@ -1,0 +1,64 @@
+/* Hover effects and text-animation helpers. Scroll effects are in js/site.js. */
+
+/* Animated headings stay hidden only until site.js has split them into words. */
+.js [text-split] { opacity: 0; }
+.js.ready [text-split] { opacity: 1; }
+[text-split] .word {
+  overflow: hidden;
+  padding-bottom: .1em;
+  margin-bottom: -.1em;
+  transform-origin: bottom;
+}
+
+/* Navigation: purple panel wipes in from the left */
+.link-nav .container-21 { transition: transform .3s ease-in-out; }
+.link-nav:hover .container-21,
+.link-nav:focus-visible .container-21 { transform: scale3d(1, 1, 1); }
+
+/* "Contact me" button */
+.button4 .button4_bg { transition: width .5s cubic-bezier(.075, .82, .165, 1); }
+.button4 .contact-image { transition: transform .5s cubic-bezier(.075, .82, .165, 1); }
+.button4 .button-contact-me { transition: color .3s; }
+@media (hover: hover) and (min-width: 992px) {
+  .button4:hover .button4_bg { width: 100%; }
+  .button4:hover .contact-image { transform: translateX(.5em); }
+  .button4:hover .button-contact-me { color: #e0dc88; }
+}
+
+/* Project thumbnail and click-to-zoom images */
+[data-fx="hover-grow"] { transition: transform .5s ease; }
+[data-fx="hover-grow"]:hover { transform: scale(1.1); }
+[data-fx="zoom"] { cursor: zoom-in; transition: transform .4s ease; }
+[data-fx="zoom"].is-zoomed { cursor: zoom-out; position: relative; z-index: 20; }
+
+/* Social icons wobble */
+[data-fx="jello"]:hover { animation: jello 1.1s both; }
+@keyframes jello {
+  0% { transform: none; }
+  9% { transform: skew(-12deg, -12deg); }
+  25% { transform: skew(5deg, 5deg); }
+  42% { transform: skew(-2.5deg, -2.5deg); }
+  60% { transform: skew(1deg, 1deg); }
+  100% { transform: none; }
+}
+
+/* "Read one more" frame: lines draw away on hover */
+[data-fx="frame"] .horizontal { transition: width 1s cubic-bezier(.23, 1, .32, 1); }
+[data-fx="frame"] .vertical { transition: height 1s cubic-bezier(.23, 1, .32, 1); }
+[data-fx="frame"]:hover .horizontal { width: 0; }
+[data-fx="frame"]:hover .vertical { height: 0; }
+
+/* 3D scenes */
+[data-scene] canvas { display: block; width: 100%; height: 100%; }
+
+/* Slider */
+.w-slider-mask { touch-action: pan-y; }
+
+:focus-visible { outline: 2px solid #e0dc88; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Wide images on Word Repo and Epsilla used to let the page scroll sideways. */
+html, body { overflow-x: clip; }
