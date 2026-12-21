@@ -73,6 +73,15 @@
 
   /* ---------- Animated text ---------- */
 
+  // Scroll position where a heading plays: when it is 60% down the screen.
+  // Headings on the first screen play at once, and ones near the end of the
+  // page play before the scroll runs out, so none can stay hidden.
+  function playPoint(el) {
+    const top = el.getBoundingClientRect().top + scrollY;
+    if (top < innerHeight) return -1;
+    return Math.min(top - innerHeight * 0.6, ScrollTrigger.maxScroll(window) - 1);
+  }
+
   function animateText() {
     if (!$('[text-split]') || !window.SplitType || calm) return;
     new SplitType('[text-split]', { types: 'words, chars', tagName: 'span' });
@@ -92,7 +101,7 @@
         if (!words.length) return;
         const tl = gsap.timeline({ paused: true }).from(words, from);
         ScrollTrigger.create({ trigger: el, start: 'top bottom', onLeaveBack: () => tl.progress(0).pause() });
-        ScrollTrigger.create({ trigger: el, start: 'top 60%', onEnter: () => tl.play() });
+        ScrollTrigger.create({ trigger: el, start: () => playPoint(el), onEnter: () => tl.play() });
       });
     }
   }
