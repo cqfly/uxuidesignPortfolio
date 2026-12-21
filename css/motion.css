@@ -64,7 +64,7 @@
 html, body { overflow-x: clip; }
 
 /* ---------- Home page: project list ----------
-   Thumbnails fill their column up to 600px (800px on large screens) and keep a 4:3 shape,
+   Thumbnails fill their column up to 600px (700px on large screens) and keep a 4:3 shape,
    so they shrink with the screen instead of being cropped. */
 .work .thumbnail-image,
 .work .thumbnail-image.spsilla,
@@ -102,17 +102,17 @@ html, body { overflow-x: clip; }
   .work .thumbnail-image { align-self: center !important; }
 }
 
-/* Large screens: thumbnails grow up to 800px, text keeps a readable 340-400px */
+/* Large screens: thumbnails grow up to 700px, summaries get 380-500px */
 @media (min-width: 1100px) {
   .work {
-    grid-template-columns: repeat(2, clamp(170px, 15vw, 200px)) repeat(3, minmax(0, calc(800px / 3)));
+    grid-template-columns: repeat(2, clamp(190px, 17.5vw, 250px)) repeat(3, minmax(0, calc(700px / 3)));
     justify-content: center;
     padding-left: 3vw;
     padding-right: 3vw;
   }
   .work .thumbnail-image,
   .work .thumbnail-image.spsilla,
-  .work .thumbnail-image.word-repo { max-width: 800px; }
+  .work .thumbnail-image.word-repo { max-width: 700px; }
 }
 
 /* Stacked: thumbnail centered under its text */
