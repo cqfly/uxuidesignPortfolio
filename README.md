@@ -7,7 +7,7 @@ Ji Li's portfolio as a static site: plain HTML, CSS and JavaScript, with no buil
 | Path | What it is |
 |---|---|
 | `index.html` | Home page |
-| `epsilla-ai-cloud-uxui-redesign.html`, `epsilla.html`, `word-repo.html` | Case studies |
+| `epsilla-ai-cloud-uxui-redesign.html`, `epsilla.html`, `word-repo.html`, `fire-wallet.html` | Case studies |
 | `css/style.css` | Layout and styling |
 | `css/motion.css` | Hover effects and small fixes |
 | `js/site.js` | 3D scenes, menu, sliders, scroll and text animations |
