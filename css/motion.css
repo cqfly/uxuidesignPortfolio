@@ -105,7 +105,7 @@ html, body { overflow-x: clip; }
 /* Stacked: thumbnail centered under its text */
 @media (max-width: 767px) {
   .work { height: auto; padding: 56px 0; }
-  .work .content-pro-intro { padding: 0 24px 32px; }
+  .work .content-pro-intro { justify-self: stretch !important; padding: 0 24px 32px; }
   .work .paragraph-12 { max-width: 600px; }
   .work .thumbnail-image,
   .work .thumbnail-image.spsilla,
