@@ -62,3 +62,58 @@
 
 /* Wide images on Word Repo and Epsilla used to let the page scroll sideways. */
 html, body { overflow-x: clip; }
+
+/* ---------- Home page: project list ----------
+   Thumbnails fill their column up to 600px and keep a 4:3 shape,
+   so they shrink with the screen instead of being cropped. */
+.work .thumbnail-image,
+.work .thumbnail-image.spsilla,
+.work .thumbnail-image.word-repo {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+}
+.work .thumbnail,
+.work .spline-scene-16 {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  aspect-ratio: 4 / 3;
+  object-position: center;
+}
+
+/* Side by side: text on the left, thumbnail on the right, centered as a pair */
+@media (min-width: 768px) {
+  .work {
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    row-gap: clamp(64px, 8vw, 112px);
+    padding: clamp(56px, 7vw, 96px) max(3vw, (100% - 1000px) / 2);
+  }
+  .work .content-pro-intro { width: 100%; padding: 0 clamp(24px, 4vw, 48px) 0 0; }
+  .work .thumbnail-image { align-self: center !important; }
+}
+
+/* Stacked: thumbnail centered under its text */
+@media (max-width: 767px) {
+  .work { height: auto; padding: 56px 0; }
+  .work .content-pro-intro { padding: 0 24px 32px; }
+  .work .paragraph-12 { max-width: 600px; }
+  .work .thumbnail-image,
+  .work .thumbnail-image.spsilla,
+  .work .thumbnail-image.word-repo { margin: 0 auto 72px; }
+  .work .thumbnail-image:last-child { margin-bottom: 0; }
+}
+@media (min-width: 480px) and (max-width: 767px) {
+  .work .thumbnail-image,
+  .work .thumbnail-image.spsilla,
+  .work .thumbnail-image.word-repo { width: calc(100% - 48px); }
+}
